@@ -18,7 +18,7 @@ public class IntakeLauncher implements Mechanism {
      * Constructor
      ***************/
     public IntakeLauncher(){
-        setDefaultCommand(idle());
+        setDefaultCommand(Idle());
     }
 
     /***************
@@ -34,25 +34,25 @@ public class IntakeLauncher implements Mechanism {
     /***************
      * Commands
      ***************/
-    public Command shoot() {
+    public Command Shoot() {
         return run(coroutine -> {
             motor.setThrottle(.9);
         }).named("shoot");
     }
     
-    public Command intake() {
+    public Command Intake() {
         return run(coroutine -> {
             motor.setThrottle(.8);
         }).named("intake");
     }
     
-    public Command outtake() {
+    public Command Outtake() {
         return run(coroutine -> {
             motor.setThrottle(-.8);
         }).named("outtake");
     }
     
-    public Command idle() {
+    public Command Idle() {
         return run(coroutine -> {
             motor.setThrottle(0);
         }).named("idle");
