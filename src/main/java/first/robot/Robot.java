@@ -5,7 +5,11 @@
  */
 package first.robot;
 
+import org.wpilib.command3.Scheduler;
 import org.wpilib.framework.OpModeRobot;
+
+import first.robot.mechanisms.Feeder;
+import first.robot.mechanisms.IntakeLauncher;
 
 /**
  * The methods in this class are called automatically as described in the OpModeRobot documentation.
@@ -15,6 +19,8 @@ import org.wpilib.framework.OpModeRobot;
  * project.
  */
 public class Robot extends OpModeRobot {
+  public Feeder feeder = new Feeder();
+  public IntakeLauncher intakeLauncher = new IntakeLauncher();
 
   /**
    * This function is run when the robot is first started up and should be used for any
@@ -23,5 +29,9 @@ public class Robot extends OpModeRobot {
   public Robot() {}
 
   @Override
-  public void simulationPeriodic() {}
+  public void simulationPeriodic() {
+    Scheduler.getDefault().run();
+    feeder.periodic();
+    intakeLauncher.periodic();
+  }
 }
