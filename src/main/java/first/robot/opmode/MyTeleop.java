@@ -6,7 +6,6 @@
 package first.robot.opmode;
 
 import first.robot.Robot;
-
 import org.wpilib.command3.button.CommandGamepad;
 import org.wpilib.opmode.PeriodicOpMode;
 import org.wpilib.opmode.Teleop;
@@ -22,6 +21,8 @@ public class MyTeleop extends PeriodicOpMode {
     gamepad.leftBumper().whileTrue(robot.intakeLauncher.Intake()).whileTrue(robot.feeder.Intake());
     gamepad.rightBumper().whileTrue(robot.intakeLauncher.Shoot()).whileTrue(robot.feeder.Feed());
     gamepad.faceRight().whileTrue(robot.intakeLauncher.Outtake()).whileTrue(robot.feeder.Outtake());
+    robot.drivetrain.setDefaultCommand(
+        robot.drivetrain.ArcadeDrive(() -> -gamepad.getLeftY(), () -> gamepad.getRightX()));
   }
 
   @Override

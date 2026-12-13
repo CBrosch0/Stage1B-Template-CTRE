@@ -5,11 +5,13 @@
  */
 package first.robot;
 
-import org.wpilib.command3.Scheduler;
-import org.wpilib.framework.OpModeRobot;
-
+import first.robot.mechanisms.Drivetrain;
 import first.robot.mechanisms.Feeder;
 import first.robot.mechanisms.IntakeLauncher;
+import first.robot.simulation.FuelSim;
+import org.wpilib.command3.Scheduler;
+import org.wpilib.framework.OpModeRobot;
+import org.wpilib.framework.RobotBase;
 
 /**
  * The methods in this class are called automatically as described in the OpModeRobot documentation.
@@ -21,6 +23,7 @@ import first.robot.mechanisms.IntakeLauncher;
 public class Robot extends OpModeRobot {
   public Feeder feeder = new Feeder();
   public IntakeLauncher intakeLauncher = new IntakeLauncher();
+  public Drivetrain drivetrain = new Drivetrain();
 
   /**
    * This function is run when the robot is first started up and should be used for any
@@ -33,5 +36,9 @@ public class Robot extends OpModeRobot {
     Scheduler.getDefault().run();
     feeder.periodic();
     intakeLauncher.periodic();
+    drivetrain.periodic();
+    if (RobotBase.isSimulation()) {
+      FuelSim.periodic();
+    }
   }
 }
