@@ -36,26 +36,38 @@ public class Feeder implements Mechanism {
      ***************/
     public Command Feed() {
         return run(coroutine -> {
-            motor.setThrottle(.75);
+            while (true) {
+                motor.setThrottle(.75);
+                coroutine.yield();
+            }
         })
                 .named("feed");
     }
 
     public Command Intake() {
         return run(coroutine -> {
-            motor.setThrottle((1));
+            while (true) {
+                motor.setThrottle((1));
+                coroutine.yield();
+            }
         }).named("intake");
     }
 
     public Command Outtake() {
         return run(coroutine -> {
-            motor.setThrottle(-1);
+            while (true) {
+                motor.setThrottle(-1);
+                coroutine.yield();
+            }
         }).named("outtake");
     }
 
     public Command Idle() {
         return run(coroutine -> {
-            motor.setThrottle(0);
+            while (true) {
+                motor.setThrottle(0);
+                coroutine.yield();
+            }
         }).named("idle");
     }
 }

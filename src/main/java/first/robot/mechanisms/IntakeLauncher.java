@@ -1,5 +1,7 @@
 package first.robot.mechanisms;
 
+import static org.wpilib.units.Units.Seconds;
+
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
 import org.wpilib.framework.RobotBase;
@@ -17,44 +19,56 @@ public class IntakeLauncher implements Mechanism {
     /***************
      * Constructor
      ***************/
-    public IntakeLauncher(){
+    public IntakeLauncher() {
         setDefaultCommand(Idle());
     }
 
     /***************
      * Periodic
      ***************/
-    public void periodic(){
-        if(RobotBase.isSimulation()){
+    public void periodic() {
+        if (RobotBase.isSimulation()) {
             sim.periodic();
         }
     }
-
 
     /***************
      * Commands
      ***************/
     public Command Shoot() {
         return run(coroutine -> {
-            motor.setThrottle(.9);
+            coroutine.wait(Seconds.of(2));
+            while (true) {
+                motor.setThrottle(.9);
+                coroutine.yield();
+            }
         }).named("shoot");
     }
-    
+
     public Command Intake() {
         return run(coroutine -> {
-            motor.setThrottle(.8);
+            while (true) {
+                motor.setThrottle(.8);
+                coroutine.yield();
+            }
         }).named("intake");
     }
-    
+
     public Command Outtake() {
         return run(coroutine -> {
-            motor.setThrottle(-.8);
+            while (true) {
+                motor.setThrottle(-.8);
+                coroutine.yield();
+            }
         }).named("outtake");
     }
-    
+
     public Command Idle() {
         return run(coroutine -> {
-            motor.setThrottle(0);
+            while (true) {
+                motor.setThrottle(0);
+                coroutine.yield();
+            }
         }).named("idle");
     }
 }
